@@ -8,73 +8,98 @@
 <body>
 <title>Shaxsiyat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
 <style>
-/* layout: one centred column; four-letter code is the signature element */
-:root{--bg:#eef2f6;--card:#fff;--ink:#17213a;--mute:#58627a;--line:#d5dce8;--accent:#3d46c2;--on:#fff;
---g-nt:#7a3fa0;--g-nf:#1d7a55;--g-sj:#1f6393;--g-sp:#a35a08;
---display:"Unbounded",system-ui,sans-serif;--body:"Golos Text",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141f;--card:#192031;--ink:#e9edf7;--mute:#a0abc4;--line:#2d374f;--accent:#9aa2ff;--on:#10141f;--g-nt:#cf9af0;--g-nf:#6fd3a8;--g-sj:#7cc0f0;--g-sp:#f0b465;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10141f;--card:#192031;--ink:#e9edf7;--mute:#a0abc4;--line:#2d374f;--accent:#9aa2ff;--on:#10141f;--g-nt:#cf9af0;--g-nf:#6fd3a8;--g-sj:#7cc0f0;--g-sp:#f0b465;color-scheme:dark}
+/* layout: paper-like academic page; hero card left, sidebar right; single light look to match the reference */
+:root{--bg:#f9f8f5;--card:#fff;--ink:#141a29;--mute:#5c6270;--line:#e4e1d9;--accent:#1f3a82;--on:#fff;--teal:#127a72;--soft:#f3f1ec;--quote:#faf6ec;
+--g-nt:#6d3590;--g-nf:#176a49;--g-sj:#1c5885;--g-sp:#8f4e05;--display:"Source Serif 4",Georgia,serif;--body:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:960px;margin:0 auto;padding-block:16px 48px;display:flex;flex-direction:column;gap:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font:800 18px var(--display)}
-.langs{display:flex;gap:4px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px}
+.brand{font:700 26px/1.2 var(--display)}
+.tag{font-size:12px;color:var(--mute)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;font-size:14px;padding:8px 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.langs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
 button{font:500 15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
 button:hover{border-color:var(--accent)}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
-.langs button{padding:6px 11px;font-size:13px}
+.langs button{border:0;border-radius:99px;padding:5px 11px;font-size:13px}
+#music{border-radius:99px;font-size:13px;padding:8px 13px}
 button[aria-pressed="true"],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
-button.primary{font-weight:700;padding:14px 22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:18px}
-h1{font:800 clamp(26px,7vw,38px)/1.2 var(--display);margin:0;text-wrap:balance}
-h2{font:600 21px/1.4 var(--display);margin:0;text-wrap:balance}
+button.primary{font-weight:600;padding:14px 22px}
+.layout{display:grid;gap:40px;padding-block:36px;grid-template-columns:minmax(0,640px);justify-content:center}
+body.home .layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 30px #1a1f2e12;min-width:0}
+body.home .card{padding:clamp(24px,4vw,48px);align-items:flex-start;gap:24px}
+h1{font:700 clamp(36px,5.4vw,58px)/1.12 var(--display);margin:0;text-wrap:balance}
+h2{font:600 24px/1.35 var(--display);margin:0;text-wrap:balance}
 h3{font-size:15px;margin:0}
 p,ul{margin:0}ul{padding-left:20px}
 .mute{color:var(--mute);font-size:14px}
+.lead{font-size:18px;color:#3b4150;max-width:52ch}
+.pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#454b59}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:12.5px}
+.chips span::before{content:"✓ ";color:var(--teal)}
+button.cta{text-align:left;padding:16px 28px;font-size:18px;box-shadow:0 8px 18px #1f3a8233}
+.cta small{display:block;font:400 12.5px var(--body);opacity:.85}
+.callout{background:var(--soft);border-left:3px solid var(--line);border-radius:8px;padding:12px 16px;font-size:13.5px;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+body.home .row{justify-content:flex-start}
+.bar{height:8px;background:#e9e6df;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .25s}
 .q{min-height:96px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opts button{text-align:left;display:flex;gap:12px;align-items:center}
 .opts b{color:var(--mute);font-variant-numeric:tabular-nums}
 .opts button[aria-pressed="true"] b{color:var(--on)}
-.code{font:800 clamp(52px,17vw,92px)/1 var(--display);color:var(--g);letter-spacing:.04em}
-.tiles{display:flex;gap:8px}
-.tiles span{font:800 26px var(--display);width:56px;height:56px;display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;color:var(--accent)}
+.code{font:700 clamp(60px,17vw,104px)/1 var(--display);color:var(--g);letter-spacing:.03em}
 .axis{display:flex;flex-direction:column;gap:4px;font-size:14px}
-.axis .row{flex-wrap:nowrap}
+.axis .row,body.home .axis .row{flex-wrap:nowrap;justify-content:space-between}
 .axis .bar i{background:var(--g)}
 .axis .bar.r i{margin-left:auto}
-.wrap>main,.wrap>p{width:100%;max-width:640px;margin-inline:auto}
-body:has(#more:not(:empty)) .wrap>main{max-width:none;text-align:center;align-items:center;padding-block:44px;background:linear-gradient(150deg,var(--card) 45%,color-mix(in srgb,var(--accent) 22%,var(--card)))}
-body:has(#more:not(:empty)) .row{justify-content:center}
-#more{display:flex;flex-direction:column;gap:40px}
-#more:empty{display:none}
-#more section{display:flex;flex-direction:column;gap:14px}
+textarea{width:100%;font:14px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#side,#side section,#more section{display:flex;flex-direction:column;gap:12px;min-width:0}
+#side{gap:24px}
+#side:empty,#more:empty{display:none}
+.label{font:600 13px var(--body);letter-spacing:.04em;text-transform:uppercase;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel.quote{background:var(--quote)}
+blockquote{margin:0;font:italic 400 21px/1.4 var(--display)}
+.track{height:6px;border-radius:9px;background:#e9e6df;position:relative}
+.track i{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:9px}
+.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#b9b5aa}
+.link{border:0;background:none;color:var(--accent);padding:0;text-align:left;font-size:14px}
+#more{display:flex;flex-direction:column;gap:44px;padding-bottom:44px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
-button.box{text-align:left;border-top:5px solid var(--g)}
-.box strong{font:800 20px var(--display);color:var(--g,var(--accent))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+button.box{text-align:left}
+.box strong{font:700 21px var(--display);color:var(--g,var(--accent))}
 .box small{color:var(--mute);font-size:13px;line-height:1.4}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+summary{cursor:pointer;font-weight:600}
+details p{padding-top:8px;color:var(--mute)}
 select{font:500 15px var(--body);padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .pair{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
 img.share{width:100%;max-width:360px;border-radius:14px;align-self:center}
 a.btn{display:inline-block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:500}
-textarea{width:100%;font:14px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:16px;font-size:13px;color:var(--mute)}
+footer p{max-width:75ch}
+@media (max-width:860px){body.home .layout{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<div class="wrap">
-<header><div class="brand">Shaxsiyat</div><div class="langs" id="langs"></div></header>
-<main class="card" id="app"></main>
-<div id="more"></div>
-<p class="mute" id="note"></p>
-</div>
+<header><div class="in"><div><div class="brand">Shaxsiyat</div><div class="tag" id="tag"></div></div>
+<nav id="nav"></nav><div class="tools"><button id="music" data-act="music" aria-pressed="false"></button><div class="langs" id="langs"></div></div></div></header>
+<div class="in layout"><main class="card" id="app"></main><aside id="side"></aside></div>
+<div class="in" id="more"></div>
+<footer><div class="in"><p id="note"></p><span id="foot"></span></div></footer>
 <script>
 const L={
 uz:{title:"Siz qanday insonsiz?",intro:"20 ta savol, taxminan 3 daqiqa. Uzoq oʻylamang, odatda qanday boʻlsangiz, shunday javob bering.",start:"Testni boshlash",cont:"Davom ettirish",again:"Qaytadan boshlash",back:"Orqaga",next:"Keyingi",of:"Savol {n} / {t}",hint:"Klaviaturada 1–5 tugmalarini ham bosishingiz mumkin.",
@@ -143,9 +168,9 @@ const FAM=["nt","nf","sj","sp"];
 
 function homeExtra(){
   const x=X[S.lang],t=L[S.lang];
-  return`<section><h2>${x.how}</h2><div class="grid">${x.steps.map((s,i)=>`<div class="box"><strong>${i+1}</strong><b>${s[0]}</b><small>${s[1]}</small></div>`).join("")}</div></section>
+  return`<section id="about"><h2>${x.how}</h2><div class="grid">${x.steps.map((s,i)=>`<div class="box"><strong>${i+1}</strong><b>${s[0]}</b><small>${s[1]}</small></div>`).join("")}</div></section>
   <section><h2>${x.dims}</h2><div class="grid">${x.d.map((q,k)=>`<div class="box"><strong>${"ESTJ"[k]} / ${"INFP"[k]}</strong><b>${q}</b><small>${t.ax[k][0]} · ${t.ax[k][1]}</small></div>`).join("")}</div></section>
-  <section><h2>${x.all}</h2><p class="mute">${x.tap}</p>${FAM.map((f,i)=>`<h3>${x.fam[i]}</h3><div class="grid">${Object.keys(T).filter(c=>group(c)===f).map(c=>`<button class="box" style="--g:var(--g-${f})" data-type="${c}"><strong>${c}</strong><small>${T[c][S.lang][0]}</small></button>`).join("")}</div>`).join("")}</section>`;
+  <section id="types"><h2>${x.all}</h2><p class="mute">${x.tap}</p>${FAM.map((f,i)=>`<h3>${x.fam[i]}</h3><div class="grid">${Object.keys(T).filter(c=>group(c)===f).map(c=>`<button class="box" style="--g:var(--g-${f})" data-type="${c}"><strong>${c}</strong><small>${T[c][S.lang][0]}</small></button>`).join("")}</div>`).join("")}</section>`;
 }
 function compare(mine,friend){
   const x=X[S.lang],t=L[S.lang];
@@ -168,6 +193,42 @@ function resultExtra(code){
   return`<div class="row"><button data-act="picture">${x.card}</button>${tg}</div><div id="pic" class="axis"></div>
   <h3>${x.cmp}</h3><select id="friend" data-mine="${code}" aria-label="${x.pick}"><option value="">${x.pick}</option>${Object.keys(T).map(c=>`<option value="${c}">${c} · ${T[c][S.lang][0]}</option>`).join("")}</select><div id="cmp" class="axis"></div>`;
 }
+const Y={
+uz:{tag:"Shaxsiyat va oʻzini anglash testi",nav:["Test","Tiplar","Test haqida","Savollar"],badge:"20 ta savol • ~3 daqiqa • bepul",lead:"Samimiy javob bering va oʻylab oʻtirmang. Shaxsiyat tipingiz, kuchli tomonlaringiz va rivojlanish yoʻnalishini bilib oling.",sub:"Roʻyxatdan oʻtish shart emas",chips:["Loginsiz","3 daqiqa","Shaxsiy natija"],call:"Javoblaringiz faqat oʻz brauzeringizda saqlanadi.",qt:"Kun hikmati",qs:"Oʻzini anglash yakuniy yorliq topish emas, balki oʻzingiz bilan davom etadigan suhbatdir.",dims:"4 ta yoʻnalishni koʻring",empty:"Testdan soʻng natijangiz shu yerda koʻrinadi.",mineb:"Sizning natijangiz.",learn:"Yoʻnalishlar haqida →",feat:"Bugungi tiplar",foot:"Bepul • Loginsiz",on:"♪ Musiqa: yoniq",off:"♪ Musiqa",faq:"Koʻp soʻraladigan savollar",f:[["Natija aniqmi?","Bu qisqa, qiziqarli test. U ilmiy jihatdan tekshirilmagan, shuning uchun natijani fikrlash uchun asos sifatida qabul qiling."],["Javoblarim kimga koʻrinadi?","Javoblar serverga yuborilmaydi, ular brauzeringizda saqlanadi."],["Qayta topshirsam boʻladimi?","Ha. Kayfiyat va vaziyatga qarab natija oʻzgarishi mumkin."]],
+quotes:[["Oʻzingni bil.","Delfi ibodatxonasi hikmati"],["Tekshirilmagan hayot yashashga arzimaydi.","Suqrot"],["Boshqalarni bilish donolik, oʻzini bilish esa maʼrifatdir.","Lao Szi"],["Yaxshi inson qanday boʻlishi haqida bahslashma, shunday boʻl.","Mark Avreliy"]]},
+ru:{tag:"Тест личности и самопознания",nav:["Тест","Типы","О тесте","Вопросы"],badge:"20 вопросов • ~3 минуты • бесплатно",lead:"Отвечайте честно и не задумывайтесь надолго. Узнайте свой тип личности, сильные стороны и зону роста.",sub:"Регистрация не нужна",chips:["Без логина","3 минуты","Личный результат"],call:"Ваши ответы хранятся только в вашем браузере.",qt:"Мысль дня",qs:"Самопознание — это не поиск окончательного ярлыка, а долгий разговор с самим собой.",dims:"4 шкалы личности",empty:"После теста здесь появится ваш результат.",mineb:"Ваш результат.",learn:"Подробнее о шкалах →",feat:"Типы дня",foot:"Бесплатно • Без логина",on:"♪ Музыка: вкл",off:"♪ Музыка",faq:"Частые вопросы",f:[["Насколько точен результат?","Это короткий развлекательный тест без научной проверки. Используйте результат как повод подумать о себе."],["Кто видит мои ответы?","Ответы не отправляются на сервер, они хранятся в вашем браузере."],["Можно пройти ещё раз?","Да. Результат может меняться в зависимости от настроения и обстоятельств."]],
+quotes:[["Познай самого себя.","Дельфийское изречение"],["Неисследованная жизнь не стоит того, чтобы её прожить.","Сократ"],["Знающий людей мудр, знающий себя просветлён.","Лао-цзы"],["Хватит рассуждать, каким должен быть хороший человек, — будь им.","Марк Аврелий"]]},
+en:{tag:"Personality and self-reflection test",nav:["Assessment","Personality types","About the test","FAQ"],badge:"20 questions • ~3 minutes • free",lead:"Answer honestly, think naturally. Discover your personality type, your strengths and where you can grow.",sub:"No sign-up needed",chips:["No login required","3-minute completion","Personal result"],call:"Your answers stay in your own browser.",qt:"Thought of the day",qs:"Self-awareness is not about finding a final label. It is an ongoing conversation with who you are becoming.",dims:"The 4 dimensions",empty:"Your own result will show here after the test.",mineb:"This is your result.",learn:"What these dimensions mean →",feat:"Types to explore today",foot:"Free • No login",on:"♪ Music: on",off:"♪ Music",faq:"Common questions",f:[["How accurate is it?","It is a short, light test that has not been scientifically validated. Treat the result as a prompt to reflect."],["Who sees my answers?","Answers are not sent to a server. They are saved in your browser."],["Can I take it again?","Yes. Your result can shift with your mood and situation."]],
+quotes:[["Know thyself.","Delphic maxim"],["The unexamined life is not worth living.","Socrates"],["He who knows others is wise; he who knows himself is enlightened.","Lao Tzu"],["Waste no more time arguing what a good man should be. Be one.","Marcus Aurelius"]]}};
+
+function side(){
+  const y=Y[S.lang],t=L[S.lang],now=new Date(),day=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5);
+  const q=y.quotes[day%y.quotes.length],mine=S.a.filter(v=>v!=null).length===Q.length?score(S.a):null;
+  const names=Object.keys(T),date=String(now.getDate()).padStart(2,"0")+"."+String(now.getMonth()+1).padStart(2,"0");
+  return`<section><h2 class="label">${y.qt}</h2><div class="panel quote"><div><span class="pill">${date}</span></div><blockquote>“${q[0]}”<br>— ${q[1]}</blockquote><p class="mute">${y.qs}</p></div></section>
+  <section><h2 class="label">${y.dims}</h2><div class="panel">${t.ax.map((a,k)=>{const off=mine?50-mine.pct[k]:0;return`<div class="axis"><div class="row"><span>${a[0]}</span><span>${a[1]}</span></div><div class="track">${mine?`<i style="${off<0?`right:50%;width:${-off}%`:`left:50%;width:${off}%`}"></i>`:""}</div></div>`}).join("")}<p class="mute">${mine?y.mineb:y.empty}</p><button class="link" data-nav="2">${y.learn}</button></div></section>
+  <section><h2 class="label">${y.feat}</h2><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[0,5,10].map(n=>{const c=names[(day+n)%16];return`<button class="box" data-type="${c}"><b>${c}</b><small>${T[c][S.lang][0]}</small></button>`}).join("")}</div></section>`;
+}
+function faq(){const y=Y[S.lang];return`<section id="faq"><h2>${y.faq}</h2>${y.f.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</section>`}
+
+/* soft ambient pad made in the browser, so there is no music file or copyright */
+let audio=null,timer=null;
+const CHORDS=[[130.81,196,261.63,329.63],[110,164.81,261.63,329.63],[87.31,174.61,261.63,349.23],[98,196,246.94,293.66]];
+function music(){
+  if(audio){clearInterval(timer);audio.close();audio=null}
+  else{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    audio=new C();audio.resume();
+    const out=audio.createGain();out.gain.value=.5;out.connect(audio.destination);
+    let n=0;
+    const play=()=>{const at=audio.currentTime;CHORDS[n++%4].forEach(f=>{const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.07,at+2.5);g.gain.linearRampToValueAtTime(0,at+8);o.connect(g);g.connect(out);o.start(at);o.stop(at+8.1)})};
+    play();timer=setInterval(play,6000);
+  }
+  musicLabel();
+}
+function musicLabel(){const b=$("music");b.textContent=audio?Y[S.lang].on:Y[S.lang].off;b.setAttribute("aria-pressed",!!audio)}
+
 const KEY="shaxsiyat-v1",$=id=>document.getElementById(id);
 let S={lang:(navigator.language||"uz").slice(0,2),i:0,a:[],view:"home"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
@@ -192,7 +253,9 @@ function render(){
   $("note").textContent=t.note;
   $("langs").innerHTML=[["uz","Oʻzbek"],["ru","Русский"],["en","English"]].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${k===S.lang}">${n}</button>`).join("");
   const done=S.a.filter(x=>x!=null).length;
-  $("more").innerHTML="";
+  $("more").innerHTML="";$("side").innerHTML="";document.body.classList.remove("home");
+  const y=Y[S.lang];$("tag").textContent=y.tag;$("foot").textContent=y.foot;musicLabel();
+  $("nav").innerHTML=y.nav.map((n,i)=>`<button data-nav="${i}">${n}</button>`).join("");
   if(shared||S.view==="result"&&done===Q.length){
     const r=shared?null:score(S.a),code=shared||r.code,d=T[code][S.lang];
     app.style.setProperty("--g",`var(--g-${group(code)})`);
@@ -207,9 +270,12 @@ function render(){
     <h2 class="q">${q[col]}</h2><div class="opts">${t.opts.map((o,n)=>`<button data-ans="${n}" aria-pressed="${S.a[S.i]===n}"><b>${n+1}</b>${o}</button>`).join("")}</div>
     <div class="row"><button data-act="back">${t.back}</button><button data-act="next" ${S.a[S.i]==null?"disabled":""}>${t.next}</button></div><p class="mute">${t.hint}</p>`;
   }else{
-    app.innerHTML=`<div class="tiles" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span></div><h1>${t.title}</h1><p>${t.intro}</p>
-    <div class="row"><button class="primary" data-act="start">${done?t.cont:t.start}</button>${done?`<button data-act="reset">${t.again}</button>`:""}${done===Q.length?`<button data-act="result">${t.bal}</button>`:""}</div>`;
-    $("more").innerHTML=homeExtra();
+    document.body.classList.add("home");
+    app.innerHTML=`<span class="pill">${y.badge}</span><h1>${t.title}</h1><p class="lead">${y.lead}</p>
+    <div class="row"><button class="primary cta" data-act="start">${done&&done<Q.length?t.cont:t.start} →<small>${y.sub}</small></button>${done?`<button data-act="reset">${t.again}</button>`:""}${done===Q.length?`<button data-act="result">${t.bal}</button>`:""}</div>
+    <div class="chips">${y.chips.map(c=>`<span>${c}</span>`).join("")}</div><div class="callout">🔒 ${y.call}</div>`;
+    $("side").innerHTML=side();
+    $("more").innerHTML=homeExtra()+faq();
   }
 }
 function forward(){
@@ -224,8 +290,10 @@ function copy(){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  const{lang,ans,act,type}=b.dataset;
+  const{lang,ans,act,type,nav}=b.dataset;
+  if(act==="music")return music();
   const clearHash=()=>{shared=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}};
+  if(nav!=null){clearHash();S.view="home";save();render();const el=[$("app"),$("types"),$("about"),$("faq")][nav];el.scrollIntoView();return}
   if(lang)S.lang=lang;
   else if(type){shared=type;try{history.pushState(null,"","#"+type)}catch(e){}scrollTo(0,0)}
   else if(act==="home"){clearHash();S.view="home";scrollTo(0,0)}
@@ -233,7 +301,7 @@ document.addEventListener("click",e=>{
   else if(act==="picture")return picture();
   else if(ans!=null)return answer(+ans);
   else if(act==="copy")return copy();
-  else if(act==="start"){S.view="quiz";const gap=Q.findIndex((_,i)=>S.a[i]==null);S.i=gap<0?0:gap}
+  else if(act==="start"){S.view="quiz";const gap=Q.findIndex((_,i)=>S.a[i]==null);if(gap<0)S.a=[];S.i=gap<0?0:gap;scrollTo(0,0)}
   else if(act==="reset"){S.a=[];S.i=0;S.view="quiz";shared=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
   else if(act==="back"){if(S.i)S.i--;else S.view="home"}
   else if(act==="next")forward();
