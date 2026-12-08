@@ -18,7 +18,7 @@
 :root[data-theme="dark"]{--bg:#10141f;--card:#192031;--ink:#e9edf7;--mute:#a0abc4;--line:#2d374f;--accent:#9aa2ff;--on:#10141f;--g-nt:#cf9af0;--g-nf:#6fd3a8;--g-sj:#7cc0f0;--g-sp:#f0b465;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:620px;margin:0 auto;padding-block:16px 48px;display:flex;flex-direction:column;gap:20px}
+.wrap{max-width:960px;margin:0 auto;padding-block:16px 48px;display:flex;flex-direction:column;gap:20px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font:800 18px var(--display)}
 .langs{display:flex;gap:4px}
@@ -50,12 +50,29 @@ p,ul{margin:0}ul{padding-left:20px}
 .axis .row{flex-wrap:nowrap}
 .axis .bar i{background:var(--g)}
 .axis .bar.r i{margin-left:auto}
+.wrap>main,.wrap>p{width:100%;max-width:640px;margin-inline:auto}
+body:has(#more:not(:empty)) .wrap>main{max-width:none;text-align:center;align-items:center;padding-block:44px;background:linear-gradient(150deg,var(--card) 45%,color-mix(in srgb,var(--accent) 22%,var(--card)))}
+body:has(#more:not(:empty)) .row{justify-content:center}
+#more{display:flex;flex-direction:column;gap:40px}
+#more:empty{display:none}
+#more section{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+button.box{text-align:left;border-top:5px solid var(--g)}
+.box strong{font:800 20px var(--display);color:var(--g,var(--accent))}
+.box small{color:var(--mute);font-size:13px;line-height:1.4}
+select{font:500 15px var(--body);padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.pair{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+img.share{width:100%;max-width:360px;border-radius:14px;align-self:center}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:500}
 textarea{width:100%;font:14px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 <div class="wrap">
 <header><div class="brand">Shaxsiyat</div><div class="langs" id="langs"></div></header>
 <main class="card" id="app"></main>
+<div id="more"></div>
 <p class="mute" id="note"></p>
 </div>
 <script>
@@ -115,6 +132,42 @@ ISFP:{uz:["Sanʼatkor","Goʻzallikni sezadigan, erkin va muloyim inson.","Did, m
 ESTP:{uz:["Harakatchan","Hozirgi daqiqada yashaydi va tavakkaldan qoʻrqmaydi.","Jasorat, tezkorlik, kirishimlilik","Harakatdan oldin oqibatini oʻylang."],ru:["Делец","Живёт настоящим и не боится риска.","Смелость, реакция, общительность","Думайте о последствиях до действия."],en:["Dynamo","Lives in the moment and isn't afraid of risk.","Courage, fast reactions, sociability","Weigh the consequences before acting."]},
 ESFP:{uz:["Quvnoq","Atrofdagilarga kayfiyat ulashadigan inson.","Ochiqlik, optimizm, amaliylik","Kelajak uchun ham reja tuzing."],ru:["Развлекатель","Дарит окружающим хорошее настроение.","Открытость, оптимизм, практичность","Планируйте и будущее."],en:["Entertainer","Lifts the mood of everyone around.","Openness, optimism, practicality","Plan a little for the future."]}};
 
+const X={
+uz:{how:"Qanday ishlaydi",steps:[["Javob bering","20 ta qisqa jumlaga munosabat bildiring."],["Tipingizni biling","4 ta harf va har bir yoʻnalish foizi."],["Ulashing","Natija rasmini doʻstlarga yuboring."],["Solishtiring","Doʻstingiz bilan farqlaringizni koʻring."]],
+dims:"4 ta yoʻnalish",d:["Kuchni qayerdan olasiz?","Maʼlumotni qanday qabul qilasiz?","Qanday qaror qilasiz?","Hayotni qanday tashkil qilasiz?"],all:"16 ta shaxsiyat tipi",tap:"Batafsil koʻrish uchun tipni bosing.",fam:["Tahlilchilar","Diplomatlar","Posbonlar","Izlovchilar"],home:"Bosh sahifa",cmp:"Doʻstingiz bilan solishtiring",pick:"Doʻstingiz tipini tanlang",same:"Oʻxshash",diff:"Farqli",card:"Natija rasmini yaratish",save:"Saqlash uchun rasmni bosib turing yoki sichqonchaning oʻng tugmasini bosing.",dl:"Yuklab olish",tg:"Telegramda ulashish",mine:"Mening shaxsiyat tipim"},
+ru:{how:"Как это работает",steps:[["Отвечайте","Оцените 20 коротких утверждений."],["Узнайте тип","4 буквы и проценты по каждой шкале."],["Поделитесь","Отправьте друзьям картинку с результатом."],["Сравните","Посмотрите, чем вы отличаетесь от друга."]],
+dims:"4 шкалы",d:["Откуда вы берёте энергию?","Как воспринимаете информацию?","Как принимаете решения?","Как организуете жизнь?"],all:"16 типов личности",tap:"Нажмите на тип, чтобы узнать больше.",fam:["Аналитики","Дипломаты","Хранители","Искатели"],home:"На главную",cmp:"Сравните с другом",pick:"Выберите тип друга",same:"Совпадает",diff:"Различается",card:"Создать картинку",save:"Чтобы сохранить, удерживайте картинку или нажмите правой кнопкой.",dl:"Скачать",tg:"Поделиться в Telegram",mine:"Мой тип личности"},
+en:{how:"How it works",steps:[["Answer","React to 20 short statements."],["Get your type","4 letters and a percentage for each scale."],["Share","Send your result picture to friends."],["Compare","See how you differ from a friend."]],
+dims:"The 4 scales",d:["Where does your energy come from?","How do you take in information?","How do you decide?","How do you organise life?"],all:"The 16 types",tap:"Tap a type to read about it.",fam:["Analysts","Diplomats","Guardians","Explorers"],home:"Home",cmp:"Compare with a friend",pick:"Choose your friend's type",same:"Same",diff:"Different",card:"Make a result picture",save:"To save it, press and hold the picture or right-click it.",dl:"Download",tg:"Share on Telegram",mine:"My personality type"}};
+const FAM=["nt","nf","sj","sp"];
+
+function homeExtra(){
+  const x=X[S.lang],t=L[S.lang];
+  return`<section><h2>${x.how}</h2><div class="grid">${x.steps.map((s,i)=>`<div class="box"><strong>${i+1}</strong><b>${s[0]}</b><small>${s[1]}</small></div>`).join("")}</div></section>
+  <section><h2>${x.dims}</h2><div class="grid">${x.d.map((q,k)=>`<div class="box"><strong>${"ESTJ"[k]} / ${"INFP"[k]}</strong><b>${q}</b><small>${t.ax[k][0]} · ${t.ax[k][1]}</small></div>`).join("")}</div></section>
+  <section><h2>${x.all}</h2><p class="mute">${x.tap}</p>${FAM.map((f,i)=>`<h3>${x.fam[i]}</h3><div class="grid">${Object.keys(T).filter(c=>group(c)===f).map(c=>`<button class="box" style="--g:var(--g-${f})" data-type="${c}"><strong>${c}</strong><small>${T[c][S.lang][0]}</small></button>`).join("")}</div>`).join("")}</section>`;
+}
+function compare(mine,friend){
+  const x=X[S.lang],t=L[S.lang];
+  $("cmp").innerHTML=!friend?"":t.ax.map((a,k)=>{const n=c=>a["ESTJ"[k]===c[k]?0:1],same=mine[k]===friend[k];return`<div class="pair"><span>${same?n(mine):n(mine)+" ↔ "+n(friend)}</span><b>${same?x.same:x.diff}</b></div>`}).join("");
+}
+function picture(){
+  const{code}=score(S.a),x=X[S.lang],d=T[code][S.lang],c=document.createElement("canvas"),g=c.getContext("2d");
+  c.width=c.height=1080;
+  g.fillStyle={nt:"#5b2a7a",nf:"#14573c",sj:"#174a6e",sp:"#7a4305"}[group(code)];g.fillRect(0,0,1080,1080);
+  g.fillStyle="#fff";g.textAlign="center";
+  const line=(text,y,size,w)=>{g.font=`${w} ${size}px Unbounded, system-ui, sans-serif`;g.fillText(text,540,y,960)};
+  line("Shaxsiyat",140,46,600);line(x.mine,330,42,600);line(code,580,230,800);line(d[0],730,64,600);
+  d[2].split(", ").forEach((s,i)=>line(s[0].toUpperCase()+s.slice(1),850+i*62,36,600));
+  const url=c.toDataURL("image/png"),canDl=location.protocol==="file:"||location.hostname.endsWith(".github.io");
+  $("pic").innerHTML=`<img class="share" alt="${code}" src="${url}"><p class="mute">${x.save}</p>${canDl?`<a class="btn" download="shaxsiyat-${code}.png" href="${url}">${x.dl}</a>`:""}`;
+}
+function resultExtra(code){
+  const x=X[S.lang],site=location.protocol==="https:"&&location.hostname.endsWith(".github.io")?location.origin+location.pathname:"";
+  const tg=site?`<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(site)}&text=${encodeURIComponent(x.mine+": "+code+" ("+T[code][S.lang][0]+")")}">${x.tg}</a>`:"";
+  return`<div class="row"><button data-act="picture">${x.card}</button>${tg}</div><div id="pic" class="axis"></div>
+  <h3>${x.cmp}</h3><select id="friend" data-mine="${code}" aria-label="${x.pick}"><option value="">${x.pick}</option>${Object.keys(T).map(c=>`<option value="${c}">${c} · ${T[c][S.lang][0]}</option>`).join("")}</select><div id="cmp" class="axis"></div>`;
+}
 const KEY="shaxsiyat-v1",$=id=>document.getElementById(id);
 let S={lang:(navigator.language||"uz").slice(0,2),i:0,a:[],view:"home"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
@@ -139,6 +192,7 @@ function render(){
   $("note").textContent=t.note;
   $("langs").innerHTML=[["uz","Oʻzbek"],["ru","Русский"],["en","English"]].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${k===S.lang}">${n}</button>`).join("");
   const done=S.a.filter(x=>x!=null).length;
+  $("more").innerHTML="";
   if(shared||S.view==="result"&&done===Q.length){
     const r=shared?null:score(S.a),code=shared||r.code,d=T[code][S.lang];
     app.style.setProperty("--g",`var(--g-${group(code)})`);
@@ -146,7 +200,7 @@ function render(){
     ${r?r.pct.map((p,k)=>{const left=p>50||p===50&&code[k]==="ESTJ"[k],v=left?p:100-p;return`<div class="axis"><div class="row"><span>${left?"<b>":""}${t.ax[k][0]}${left?` ${v}%</b>`:""}</span><span>${left?"":"<b>"}${t.ax[k][1]}${left?"":` ${v}%</b>`}</span></div><div class="bar ${left?"":"r"}"><i style="width:${v}%"></i></div></div>`}).join(""):""}
     <h3>${t.str}</h3><ul>${d[2].split(", ").map(s=>`<li>${s[0].toUpperCase()+s.slice(1)}</li>`).join("")}</ul>
     <h3>${t.grow}</h3><p>${d[3]}</p>
-    <div class="row">${r?`<button class="primary" data-act="copy">${t.copy}</button><button data-act="reset">${t.again}</button>`:`<button class="primary" data-act="reset">${t.start}</button>`}</div><div id="out" class="mute" role="status"></div>`;
+    <div class="row">${r?`<button class="primary" data-act="copy">${t.copy}</button><button data-act="reset">${t.again}</button>`:`<button class="primary" data-act="reset">${t.start}</button>`}</div><div id="out" class="mute" role="status"></div>${r?resultExtra(code):""}<button data-act="home">${X[S.lang].home}</button>`;
   }else if(S.view==="quiz"){
     const q=Q[S.i],col={uz:2,ru:3,en:4}[S.lang];
     app.innerHTML=`<div class="row mute"><span>${t.of.replace("{n}",S.i+1).replace("{t}",Q.length)}</span></div><div class="bar"><i style="width:${done/Q.length*100}%"></i></div>
@@ -154,7 +208,8 @@ function render(){
     <div class="row"><button data-act="back">${t.back}</button><button data-act="next" ${S.a[S.i]==null?"disabled":""}>${t.next}</button></div><p class="mute">${t.hint}</p>`;
   }else{
     app.innerHTML=`<div class="tiles" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span></div><h1>${t.title}</h1><p>${t.intro}</p>
-    <div class="row"><button class="primary" data-act="start">${done?t.cont:t.start}</button>${done?`<button data-act="reset">${t.again}</button>`:""}</div>`;
+    <div class="row"><button class="primary" data-act="start">${done?t.cont:t.start}</button>${done?`<button data-act="reset">${t.again}</button>`:""}${done===Q.length?`<button data-act="result">${t.bal}</button>`:""}</div>`;
+    $("more").innerHTML=homeExtra();
   }
 }
 function forward(){
@@ -169,8 +224,13 @@ function copy(){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  const{lang,ans,act}=b.dataset;
+  const{lang,ans,act,type}=b.dataset;
+  const clearHash=()=>{shared=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}};
   if(lang)S.lang=lang;
+  else if(type){shared=type;try{history.pushState(null,"","#"+type)}catch(e){}scrollTo(0,0)}
+  else if(act==="home"){clearHash();S.view="home";scrollTo(0,0)}
+  else if(act==="result"){S.view="result"}
+  else if(act==="picture")return picture();
   else if(ans!=null)return answer(+ans);
   else if(act==="copy")return copy();
   else if(act==="start"){S.view="quiz";const gap=Q.findIndex((_,i)=>S.a[i]==null);S.i=gap<0?0:gap}
@@ -179,6 +239,8 @@ document.addEventListener("click",e=>{
   else if(act==="next")forward();
   save();render();
 });
+document.addEventListener("change",e=>{if(e.target.id==="friend")compare(e.target.dataset.mine,e.target.value)});
+addEventListener("popstate",()=>{readHash();render()});
 document.addEventListener("keydown",e=>{
   if(S.view==="quiz"&&!shared&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))answer(+e.key-1);
 });
