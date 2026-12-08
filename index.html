@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Shaxsiyat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+/* layout: one centred column; four-letter code is the signature element */
+:root{--bg:#eef2f6;--card:#fff;--ink:#17213a;--mute:#58627a;--line:#d5dce8;--accent:#3d46c2;--on:#fff;
+--g-nt:#7a3fa0;--g-nf:#1d7a55;--g-sj:#1f6393;--g-sp:#a35a08;
+--display:"Unbounded",system-ui,sans-serif;--body:"Golos Text",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141f;--card:#192031;--ink:#e9edf7;--mute:#a0abc4;--line:#2d374f;--accent:#9aa2ff;--on:#10141f;--g-nt:#cf9af0;--g-nf:#6fd3a8;--g-sj:#7cc0f0;--g-sp:#f0b465;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141f;--card:#192031;--ink:#e9edf7;--mute:#a0abc4;--line:#2d374f;--accent:#9aa2ff;--on:#10141f;--g-nt:#cf9af0;--g-nf:#6fd3a8;--g-sj:#7cc0f0;--g-sp:#f0b465;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:620px;margin:0 auto;padding-block:16px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:800 18px var(--display)}
+.langs{display:flex;gap:4px}
+button{font:500 15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.langs button{padding:6px 11px;font-size:13px}
+button[aria-pressed="true"],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button.primary{font-weight:700;padding:14px 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:18px}
+h1{font:800 clamp(26px,7vw,38px)/1.2 var(--display);margin:0;text-wrap:balance}
+h2{font:600 21px/1.4 var(--display);margin:0;text-wrap:balance}
+h3{font-size:15px;margin:0}
+p,ul{margin:0}ul{padding-left:20px}
+.mute{color:var(--mute);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.q{min-height:96px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;display:flex;gap:12px;align-items:center}
+.opts b{color:var(--mute);font-variant-numeric:tabular-nums}
+.opts button[aria-pressed="true"] b{color:var(--on)}
+.code{font:800 clamp(52px,17vw,92px)/1 var(--display);color:var(--g);letter-spacing:.04em}
+.tiles{display:flex;gap:8px}
+.tiles span{font:800 26px var(--display);width:56px;height:56px;display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;color:var(--accent)}
+.axis{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.axis .row{flex-wrap:nowrap}
+.axis .bar i{background:var(--g)}
+.axis .bar.r i{margin-left:auto}
+textarea{width:100%;font:14px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<div class="wrap">
+<header><div class="brand">Shaxsiyat</div><div class="langs" id="langs"></div></header>
+<main class="card" id="app"></main>
+<p class="mute" id="note"></p>
+</div>
+<script>
+const L={
+uz:{title:"Siz qanday insonsiz?",intro:"20 ta savol, taxminan 3 daqiqa. Uzoq oʻylamang, odatda qanday boʻlsangiz, shunday javob bering.",start:"Testni boshlash",cont:"Davom ettirish",again:"Qaytadan boshlash",back:"Orqaga",next:"Keyingi",of:"Savol {n} / {t}",hint:"Klaviaturada 1–5 tugmalarini ham bosishingiz mumkin.",
+opts:["Mutlaqo qoʻshilaman","Qoʻshilaman","Oʻrtacha","Qoʻshilmayman","Mutlaqo qoʻshilmayman"],str:"Kuchli tomonlaringiz",grow:"Rivojlanish uchun",bal:"Natijangiz",copy:"Natijani nusxalash",copied:"Nusxalandi",manual:"Matnni belgilab, oʻzingiz nusxalang.",shared:"Tip haqida maʼlumot",
+note:"Bu oʻzini anglash uchun qiziqarli test. U ilmiy tashxis yoki rasmiy psixologik baholash emas.",
+ax:[["Ekstravert","Introvert"],["Sezgi (aniqlik)","Intuitsiya"],["Mantiq","Hissiyot"],["Rejali","Moslashuvchan"]]},
+ru:{title:"Какой вы человек?",intro:"20 вопросов, около 3 минут. Не думайте долго: отвечайте так, как обычно себя ведёте.",start:"Начать тест",cont:"Продолжить",again:"Пройти заново",back:"Назад",next:"Далее",of:"Вопрос {n} из {t}",hint:"Можно отвечать клавишами 1–5.",
+opts:["Полностью согласен","Согласен","Нечто среднее","Не согласен","Совсем не согласен"],str:"Сильные стороны",grow:"Зона роста",bal:"Ваш результат",copy:"Скопировать результат",copied:"Скопировано",manual:"Выделите текст и скопируйте вручную.",shared:"О типе личности",
+note:"Это развлекательный тест для самопознания, а не научная диагностика и не официальная психологическая оценка.",
+ax:[["Экстраверсия","Интроверсия"],["Факты","Интуиция"],["Логика","Чувства"],["План","Гибкость"]]},
+en:{title:"What kind of person are you?",intro:"20 questions, about 3 minutes. Don't overthink it. Answer how you usually are.",start:"Start the test",cont:"Continue",again:"Start over",back:"Back",next:"Next",of:"Question {n} of {t}",hint:"You can also press keys 1–5.",
+opts:["Strongly agree","Agree","In between","Disagree","Strongly disagree"],str:"Your strengths",grow:"Where to grow",bal:"Your result",copy:"Copy result",copied:"Copied",manual:"Select the text and copy it yourself.",shared:"About this type",
+note:"A light self-reflection test. It is not a scientific diagnosis or a formal psychological assessment.",
+ax:[["Extraversion","Introversion"],["Sensing","Intuition"],["Thinking","Feeling"],["Judging","Perceiving"]]}};
+
+/* [axis 0-3, direction (+1 = first letter E,S,T,J), uz, ru, en] */
+const Q=[
+[0,1,"Yangi odamlar bilan suhbatni osongina boshlayman.","Мне легко начать разговор с незнакомым человеком.","I start conversations with new people easily."],
+[1,1,"Gʻoyalardan koʻra aniq faktlarga koʻproq ishonaman.","Конкретным фактам я доверяю больше, чем идеям.","I trust concrete facts more than ideas."],
+[2,1,"Qaror qilayotganda his-tuygʻudan koʻra mantiqqa tayanaman.","Принимая решение, я опираюсь на логику, а не на чувства.","When deciding, I rely on logic over feelings."],
+[3,1,"Ishni boshlashdan oldin reja tuzaman.","Прежде чем начать дело, я составляю план.","I make a plan before I start something."],
+[0,-1,"Shovqinli davradan keyin yolgʻiz dam olishim kerak boʻladi.","После шумной компании мне нужно побыть одному.","After a noisy gathering I need time alone."],
+[1,-1,"Kelajakda nima boʻlishi mumkinligi haqida koʻp xayol suraman.","Я часто размышляю о том, что может быть в будущем.","I often imagine what could happen in the future."],
+[2,-1,"Qaror qabul qilishda odamlarning kayfiyati men uchun juda muhim.","При решении для меня очень важно, что почувствуют люди.","How people will feel matters a lot in my decisions."],
+[3,-1,"Rejalar oʻzgarishi menga yoqadi, bu qiziqroq.","Мне нравится, когда планы меняются: так интереснее.","I enjoy it when plans change. It keeps things interesting."],
+[0,1,"Jamoada ishlash menga kuch beradi.","Работа в команде придаёт мне энергии.","Working in a group gives me energy."],
+[1,1,"Yoʻriqnomani qadam-baqadam bajarishni yoqtiraman.","Мне удобно следовать инструкции шаг за шагом.","I like following instructions step by step."],
+[2,1,"Doʻstim xato qilsa, buni ochiq aytaman.","Если друг ошибается, я прямо говорю об этом.","If a friend is wrong, I tell them directly."],
+[3,1,"Vazifalarni muddatidan oldin tugatishga harakat qilaman.","Я стараюсь закончить задачи раньше срока.","I try to finish tasks before the deadline."],
+[0,-1,"Fikrimni aytishdan oldin ichimda uzoq oʻylab olaman.","Прежде чем высказаться, я долго обдумываю это про себя.","I think things through silently before speaking."],
+[1,-1,"Tafsilotlardan koʻra umumiy manzara meni koʻproq qiziqtiradi.","Общая картина интересует меня больше деталей.","The big picture interests me more than details."],
+[2,-1,"Boshqalar xafa boʻlsa, buni tez sezaman va taʼsirlanaman.","Я быстро замечаю, что кто-то расстроен, и переживаю.","I quickly notice when someone is upset, and it affects me."],
+[3,-1,"Koʻp ishlarni oxirgi paytda, ilhom bilan bajaraman.","Многое я делаю в последний момент, на вдохновении.","I do a lot at the last minute, on a burst of energy."],
+[0,1,"Davrada eʼtibor markazida boʻlish menga noqulay emas.","Мне комфортно быть в центре внимания.","I am comfortable being the centre of attention."],
+[1,1,"Sinalgan usul yangisidan yaxshiroq, deb oʻylayman.","Проверенный способ обычно кажется мне лучше нового.","A proven method usually seems better than a new one."],
+[2,1,"Bahsda haq boʻlish kelishuvdan muhimroq.","В споре истина для меня важнее согласия.","In an argument, being accurate matters more than keeping peace."],
+[3,1,"Stolim va fayllarim tartibli boʻlsa, oʻzimni xotirjam his qilaman.","Мне спокойнее, когда стол и файлы в порядке.","I feel calmer when my desk and files are in order."]];
+
+/* type: [uz name,uz about,uz strengths,uz growth, ru..., en...] */
+const T={
+INTJ:{uz:["Strateg","Uzoqni koʻzlab reja tuzadigan mustaqil fikrlovchi.","Tahlil, maqsadlilik, mustaqillik","Boshqalarning fikrini ham sabr bilan eshiting."],ru:["Стратег","Независимый мыслитель, который планирует далеко вперёд.","Анализ, целеустремлённость, самостоятельность","Терпеливее выслушивайте других."],en:["Strategist","An independent thinker who plans far ahead.","Analysis, determination, independence","Give other views more patient attention."]},
+INTP:{uz:["Mantiqchi","Hamma narsa qanday ishlashini tushunishni istaydi.","Mantiq, qiziquvchanlik, original fikr","Gʻoyani amalda yakunlashga vaqt ajrating."],ru:["Логик","Хочет понять, как всё устроено.","Логика, любознательность, оригинальность","Доводите идеи до практического результата."],en:["Logician","Wants to understand how everything works.","Logic, curiosity, original thinking","Make time to finish ideas in practice."]},
+ENTJ:{uz:["Yetakchi","Maqsad qoʻyib, odamlarni unga boshlaydi.","Qatʼiyat, tashkilotchilik, ishonch","Jamoaning his-tuygʻulariga eʼtibor bering."],ru:["Командир","Ставит цель и ведёт к ней людей.","Решительность, организация, уверенность","Замечайте чувства команды."],en:["Commander","Sets a goal and leads people toward it.","Decisiveness, organisation, confidence","Pay attention to how your team feels."]},
+ENTP:{uz:["Ixtirochi","Yangi gʻoya va qizgʻin bahsni yaxshi koʻradi.","Ijodkorlik, tez fikrlash, jasorat","Bitta ishni oxiriga yetkazing."],ru:["Новатор","Любит новые идеи и живые споры.","Креативность, быстрый ум, смелость","Заканчивайте начатое, прежде чем браться за новое."],en:["Innovator","Loves new ideas and a lively debate.","Creativity, quick thinking, boldness","Finish one thing before starting the next."]},
+INFJ:{uz:["Maslahatchi","Maʼno izlaydigan va odamlarni chuqur tushunadigan inson.","Hamdardlik, teran fikr, sadoqat","Oʻzingizga ham dam olish uchun joy qoldiring."],ru:["Советник","Ищет смысл и глубоко понимает людей.","Эмпатия, проницательность, преданность","Оставляйте время и на себя."],en:["Counsellor","Looks for meaning and understands people deeply.","Empathy, insight, commitment","Leave room to rest and care for yourself."]},
+INFP:{uz:["Idealist","Oʻz qadriyatlariga sodiq, xayolga boy inson.","Samimiylik, ijodkorlik, mehr","Katta orzuni kichik qadamlarga boʻling."],ru:["Идеалист","Мечтатель, верный своим ценностям.","Искренность, творчество, доброта","Разбивайте большую мечту на маленькие шаги."],en:["Idealist","An imaginative person who stays true to their values.","Sincerity, creativity, kindness","Break big dreams into small steps."]},
+ENFJ:{uz:["Ustoz","Odamlarni ilhomlantiradi va oʻsishiga yordam beradi.","Muloqot, gʻamxoʻrlik, yetakchilik","Hammaga yoqishga urinmang."],ru:["Наставник","Вдохновляет людей и помогает им расти.","Общение, забота, лидерство","Не пытайтесь понравиться всем."],en:["Mentor","Inspires people and helps them grow.","Communication, care, leadership","You don't have to please everyone."]},
+ENFP:{uz:["Ilhomchi","Gʻayratga toʻla, imkoniyatlarni koʻra oladigan inson.","Ishtiyoq, ijodkorlik, kirishimlilik","Diqqatni muhim ishlarga jamlang."],ru:["Вдохновитель","Полон энтузиазма и видит возможности.","Энергия, фантазия, общительность","Сосредоточьтесь на главном."],en:["Campaigner","Full of enthusiasm and quick to see possibilities.","Energy, imagination, sociability","Focus on what matters most."]},
+ISTJ:{uz:["Masʼuliyatli","Aytgan soʻzida turadigan, tartibli inson.","Ishonchlilik, aniqlik, intizom","Yangi usullarni ham sinab koʻring."],ru:["Администратор","Организованный человек, который держит слово.","Надёжность, точность, дисциплина","Пробуйте и новые способы."],en:["Inspector","An organised person who keeps their word.","Reliability, accuracy, discipline","Try a new approach now and then."]},
+ISFJ:{uz:["Himoyachi","Yaqinlariga jimgina va doimiy gʻamxoʻrlik qiladi.","Mehribonlik, sabr, eʼtibor","Kerak boʻlsa, yoʻq deyishni oʻrganing."],ru:["Защитник","Тихо и постоянно заботится о близких.","Доброта, терпение, внимательность","Учитесь говорить «нет»."],en:["Defender","Cares for others quietly and consistently.","Warmth, patience, attention to detail","Practise saying no when you need to."]},
+ESTJ:{uz:["Tashkilotchi","Ishlarni tartibga solib, natijaga olib boradi.","Boshqaruv, qatʼiyat, amaliylik","Boshqacha yondashuvlarga ochiq boʻling."],ru:["Управляющий","Наводит порядок и доводит дело до результата.","Управление, твёрдость, практичность","Будьте открыты к другим подходам."],en:["Executive","Brings order and gets results.","Management, firmness, practicality","Stay open to different ways of working."]},
+ESFJ:{uz:["Gʻamxoʻr","Davrani birlashtiradigan, yordamga tayyor inson.","Muloqot, yordam, masʼuliyat","Tanqidni shaxsiy qabul qilmang."],ru:["Консул","Объединяет людей и всегда готов помочь.","Общение, отзывчивость, ответственность","Не принимайте критику слишком лично."],en:["Consul","Brings people together and is ready to help.","Sociability, helpfulness, responsibility","Try not to take criticism personally."]},
+ISTP:{uz:["Usta","Qoʻli bilan sinab, muammoni tez hal qiladi.","Amaliylik, vazminlik, moslashuvchanlik","Rejalaringizni boshqalarga ham ayting."],ru:["Мастер","Разбирается на практике и быстро решает проблемы.","Практичность, спокойствие, гибкость","Делитесь планами с другими."],en:["Craftsman","Learns by doing and fixes problems fast.","Practicality, calm, adaptability","Share your plans with others."]},
+ISFP:{uz:["Sanʼatkor","Goʻzallikni sezadigan, erkin va muloyim inson.","Did, mehr, moslashuvchanlik","Uzoq muddatli maqsad ham qoʻying."],ru:["Артист","Мягкий и свободный человек, чувствующий красоту.","Вкус, доброта, гибкость","Ставьте и долгосрочные цели."],en:["Artist","A gentle, free spirit with an eye for beauty.","Taste, kindness, flexibility","Set a long-term goal too."]},
+ESTP:{uz:["Harakatchan","Hozirgi daqiqada yashaydi va tavakkaldan qoʻrqmaydi.","Jasorat, tezkorlik, kirishimlilik","Harakatdan oldin oqibatini oʻylang."],ru:["Делец","Живёт настоящим и не боится риска.","Смелость, реакция, общительность","Думайте о последствиях до действия."],en:["Dynamo","Lives in the moment and isn't afraid of risk.","Courage, fast reactions, sociability","Weigh the consequences before acting."]},
+ESFP:{uz:["Quvnoq","Atrofdagilarga kayfiyat ulashadigan inson.","Ochiqlik, optimizm, amaliylik","Kelajak uchun ham reja tuzing."],ru:["Развлекатель","Дарит окружающим хорошее настроение.","Открытость, оптимизм, практичность","Планируйте и будущее."],en:["Entertainer","Lifts the mood of everyone around.","Openness, optimism, practicality","Plan a little for the future."]}};
+
+const KEY="shaxsiyat-v1",$=id=>document.getElementById(id);
+let S={lang:(navigator.language||"uz").slice(0,2),i:0,a:[],view:"home"};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+if(!L[S.lang])S.lang="uz";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* answer index 0..4 becomes +2..-2, times question direction */
+function score(a){
+  const sum=[0,0,0,0],first=[0,0,0,0];
+  Q.forEach((q,i)=>{const v=(2-a[i])*q[1];sum[q[0]]+=v;if(!first[q[0]])first[q[0]]=Math.sign(v)});
+  const pct=sum.map(s=>Math.round(50+s*5)); /* 5 questions, range -10..10 */
+  const code=sum.map((s,k)=>(s||first[k]||-1)>0?"ESTJ"[k]:"INFP"[k]).join("");
+  return{code,pct};
+}
+const group=c=>c[1]==="N"?(c[2]==="T"?"nt":"nf"):(c[3]==="J"?"sj":"sp");
+let shared=null;
+const readHash=()=>{const h=location.hash.slice(1).toUpperCase();shared=T[h]?h:null};
+
+function render(){
+  const t=L[S.lang],app=$("app");
+  document.documentElement.lang=S.lang;
+  $("note").textContent=t.note;
+  $("langs").innerHTML=[["uz","Oʻzbek"],["ru","Русский"],["en","English"]].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${k===S.lang}">${n}</button>`).join("");
+  const done=S.a.filter(x=>x!=null).length;
+  if(shared||S.view==="result"&&done===Q.length){
+    const r=shared?null:score(S.a),code=shared||r.code,d=T[code][S.lang];
+    app.style.setProperty("--g",`var(--g-${group(code)})`);
+    app.innerHTML=`<p class="mute">${shared?t.shared:t.bal}</p><div class="code">${code}</div><h2>${d[0]}</h2><p>${d[1]}</p>
+    ${r?r.pct.map((p,k)=>{const left=p>50||p===50&&code[k]==="ESTJ"[k],v=left?p:100-p;return`<div class="axis"><div class="row"><span>${left?"<b>":""}${t.ax[k][0]}${left?` ${v}%</b>`:""}</span><span>${left?"":"<b>"}${t.ax[k][1]}${left?"":` ${v}%</b>`}</span></div><div class="bar ${left?"":"r"}"><i style="width:${v}%"></i></div></div>`}).join(""):""}
+    <h3>${t.str}</h3><ul>${d[2].split(", ").map(s=>`<li>${s[0].toUpperCase()+s.slice(1)}</li>`).join("")}</ul>
+    <h3>${t.grow}</h3><p>${d[3]}</p>
+    <div class="row">${r?`<button class="primary" data-act="copy">${t.copy}</button><button data-act="reset">${t.again}</button>`:`<button class="primary" data-act="reset">${t.start}</button>`}</div><div id="out" class="mute" role="status"></div>`;
+  }else if(S.view==="quiz"){
+    const q=Q[S.i],col={uz:2,ru:3,en:4}[S.lang];
+    app.innerHTML=`<div class="row mute"><span>${t.of.replace("{n}",S.i+1).replace("{t}",Q.length)}</span></div><div class="bar"><i style="width:${done/Q.length*100}%"></i></div>
+    <h2 class="q">${q[col]}</h2><div class="opts">${t.opts.map((o,n)=>`<button data-ans="${n}" aria-pressed="${S.a[S.i]===n}"><b>${n+1}</b>${o}</button>`).join("")}</div>
+    <div class="row"><button data-act="back">${t.back}</button><button data-act="next" ${S.a[S.i]==null?"disabled":""}>${t.next}</button></div><p class="mute">${t.hint}</p>`;
+  }else{
+    app.innerHTML=`<div class="tiles" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span></div><h1>${t.title}</h1><p>${t.intro}</p>
+    <div class="row"><button class="primary" data-act="start">${done?t.cont:t.start}</button>${done?`<button data-act="reset">${t.again}</button>`:""}</div>`;
+  }
+}
+function forward(){
+  if(S.i<Q.length-1)S.i++;
+  else{const gap=Q.findIndex((_,i)=>S.a[i]==null);if(gap<0)S.view="result";else S.i=gap}
+}
+function answer(n){S.a[S.i]=n;forward();save();render()}
+function copy(){
+  const r=score(S.a),d=T[r.code][S.lang],text=`Shaxsiyat: ${r.code} (${d[0]})\n${d[1]}`;
+  const fail=()=>{$("out").innerHTML=`${L[S.lang].manual}<textarea id="manual" rows="3" readonly></textarea>`;$("manual").value=text;$("manual").select()};
+  try{navigator.clipboard.writeText(text).then(()=>$("out").textContent=L[S.lang].copied,fail)}catch(e){fail()}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const{lang,ans,act}=b.dataset;
+  if(lang)S.lang=lang;
+  else if(ans!=null)return answer(+ans);
+  else if(act==="copy")return copy();
+  else if(act==="start"){S.view="quiz";const gap=Q.findIndex((_,i)=>S.a[i]==null);S.i=gap<0?0:gap}
+  else if(act==="reset"){S.a=[];S.i=0;S.view="quiz";shared=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  else if(act==="back"){if(S.i)S.i--;else S.view="home"}
+  else if(act==="next")forward();
+  save();render();
+});
+document.addEventListener("keydown",e=>{
+  if(S.view==="quiz"&&!shared&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))answer(+e.key-1);
+});
+addEventListener("hashchange",()=>{readHash();render()});
+readHash();render();
+</script>
+</body>
+</html>
